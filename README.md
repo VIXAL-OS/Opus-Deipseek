@@ -347,7 +347,7 @@ The bot gracefully degrades — runs with any subset of {Claude, DeepSeek, Gemin
 | Gemini 3.1 Pro | $2-4/M (tiered ≤/>200k) | $0.50-1.00/M (25%) | $12-18/M | ~$0.01-0.02 | ~$0.40/turn after cache |
 | DeepSeek V4.1 Flash (2× at peak hours) | $0.15/M | $0.003/M (~98%) | $0.60/M | ~$0.0005-0.002 | ~$0.002/turn after cache |
 | Mistral Large 3 (own API) | $0.50/M | — | $1.50/M | ~$0.001-0.004 | — |
-| Qwen 3.8 Flash (Alibaba US) | $0.113/M | $0.014/M | $0.382/M | ~$0.0005-0.002 | ~$0.0045 cached input + output |
+| Qwen 3.8 Flash (Alibaba US-only) | $0.15/M | $0.016/M | $0.47/M | $0.00077 for 2k uncached input + 1k output | $0.00512 cached input + output |
 | GLM 5.3 (Fireworks) | $1.40/M | $0.26/M (~19%) | $4.40/M | ~$0.003-0.008 | ~$0.09/turn after cache |
 | Kimi K3 (Moonshot API) | $3.00/M | $0.30/M (auto, 90%) | $15.00/M | ~$0.02-0.06 | ~$0.11/turn after cache |
 
@@ -357,7 +357,9 @@ DeepSeek handles routine chat at ~10-30× less cost. Gemini specializes in long-
 
 For a 320k-token Claude bookclub prefix, cache reads cost $0.064 instead of $1.28 in uncached input, plus output and any cache writes. The bot tracks cached and uncached tokens separately. Its dollar ledger preserves the previous historical estimate when migrating to Opus 5.5 and meters new calls at current rates, including cache-write surcharges.
 
-Opus 5.5 migration and pricing were verified on 2026-10-05 against the [migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) and [Opus pricing](https://www.anthropic.com/claude-opus-5-5). Qwen's $0.014/M cache rate is explicitly listed for [US Virginia](https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash). Summaries now use adaptive-low with room for thinking and select text blocks safely; empty, refused or truncated summaries are not stored.
+Opus 5.5 migration and pricing were verified on 2026-10-05 against the [migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) and [Opus pricing](https://www.anthropic.com/claude-opus-5-5). Summaries now use adaptive-low with room for thinking and select text blocks safely; empty, refused or truncated summaries are not stored.
+
+Rei uses the US-only deployment scope on Alibaba's Virginia endpoint. New usage accrues at the US-only rates above. Saved dollar totals include usage recorded at earlier rates. [Alibaba's Qwen 3.8 Flash rate card](https://www.alibabacloud.com/help/en/model-studio/qwen3-8-flash)
 
 FireRouter remains a separate experiment: see the [evaluation plan](docs/firerouter-evaluation.md) and dry-run-first `scratchpad/eval_firerouter.py`. Production routing and named heads are unchanged.
 

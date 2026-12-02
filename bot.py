@@ -1260,13 +1260,13 @@ QWEN_PROVIDER = ModelProvider(
     api_key_env="DASHSCOPE_API_KEY",
     base_url="https://dashscope-us.aliyuncs.com/compatible-mode/v1",
     model_id="qwen3.8-flash",
-    # US-region list price, flat to 1M ctx, same with thinking on or off
-    # (alibabacloud.com/help/en/model-studio/model-pricing, 2026-09-21);
-    # Singapore is $0.15/$0.47. Thinks by default (toggle: enable_thinking in
-    # extra_body; reasoning_content echo optional) — same as the Fireworks Qwen.
-    input_cost_per_million=0.113,
-    output_cost_per_million=0.382,
-    cached_input_cost_per_million=0.014,  # US Virginia implicit cache, verified 2026-10-05
+    # The Virginia endpoint serves two price cards. Hydra's workspace uses US-only
+    # deployment. Source: alibabacloud.com/help/en/model-studio/qwen3-8-flash
+    # (US (Virginia), Scope: US, 2026-12-02). Prices are flat to 1M context
+    # with thinking on or off. Cache hits use the implicit-cache rate.
+    input_cost_per_million=0.15,
+    output_cost_per_million=0.47,
+    cached_input_cost_per_million=0.016,
     max_context_tokens=1_000_000,
     supports_vision=False,
     supports_web_search=False,

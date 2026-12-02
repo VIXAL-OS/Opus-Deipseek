@@ -24,8 +24,9 @@ self-contained — you don't need it to pick up the remaining work below.
 - `ModelProvider.total_token_cost` persists token dollars rather than repricing
   lifetime counters after a model upgrade. Old Claude saves retain their former
   $5/$25/$0.50 estimate. Cache-write surcharges are included for new calls.
-- Hydra's Alibaba US Qwen cache rate is confirmed at $0.014/M. ISAIC's Fireworks
-  Qwen backend retains its separate rates.
+- Qwen pricing correction (2026-12-02): Hydra's US-only Virginia workspace bills
+  $0.15/M uncached input, $0.016/M implicit cache hits and $0.47/M output. The
+  earlier $0.014/M cache estimate was the Global workspace rate.
 - The sibling ISAIC and companion checkouts receive the corresponding migration.
   The older `E:\Documents\Stuff\isaic-slack-bot` checkout was removed at the user's
   request after verifying it was clean and its HEAD was in the retained checkout.
@@ -684,7 +685,7 @@ fresh), the memory context (changes on every `[note:]`), and the sparse-memory n
 disappears at the `<3` boundary). Because the system message is the head of the prompt
 (`openai_messages.insert(0, ...)`), any tick invalidated the prefix cache for the *entire* prompt,
 conversation history included — re-billing it at full input price. DeepSeek is $0.003/M cached vs
-$0.15/M miss (50×), Kimi $0.30/M vs $3/M (10×), Qwen $0.014/M cached. The comment at the shim's
+$0.15/M miss (50×), Kimi $0.30/M vs $3/M (10×), Qwen $0.016/M cached (US-only). The comment at the shim's
 insert asserting "DeepSeek's server-side cache makes that ~free (~99% off)" was true only for the fic
 block (always first) and false for everything downstream of the thread index.
 - **Fix: the prompt is split.** `stable_system` (persona/server context/plurality — verified to
@@ -740,7 +741,7 @@ was verified with live calls (plain turn + web_search tool round-trip).
   replacement `qwen3p8-max` is its only serverless Qwen and ~5× the price ($2/$6, cached $0.25).
   **Sarah's call:** the Discord bot's Qwen DEFAULT is now **Qwen 3.8 Flash on Alibaba Model Studio,
   US (Virginia)** — `backend="alibaba"`, `qwen3.8-flash`, `dashscope-us.aliyuncs.com/compatible-mode/v1`,
-  `DASHSCOPE_API_KEY` (⚠️ region-locked: the key must be created in US-Virginia), $0.113/$0.382 flat to
+  `DASHSCOPE_API_KEY` (⚠️ region-locked: the key must be created in US-Virginia), $0.15/$0.47 (US-only) flat to
   1M ctx — so Rei stays the cheap auto-routed coder (routing unchanged). Fireworks 3.8 Max stays as
   `backends["fireworks"]`. **isaic-slack-bot deliberately differs:** Fireworks 3.8 Max is its default,
   still auto-routed (Sarah's call). Only Alibaba serves 3.8 Flash (its open "Flash Next" weights are

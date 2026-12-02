@@ -21,8 +21,9 @@ self-contained — you don't need it to pick up the remaining work below.
 - `ModelProvider.total_token_cost` persists token dollars rather than repricing
   lifetime counters after a model upgrade. Old Claude saves retain their former
   $5/$25/$0.50 estimate. Cache-write surcharges are included for new calls.
-- Hydra's Alibaba US Qwen cache rate is confirmed at $0.014/M. ISAIC's Fireworks
-  Qwen backend retains its separate rates.
+- Qwen pricing correction (2026-12-02): Hydra's US-only Virginia workspace bills
+  $0.15/M uncached input, $0.016/M implicit cache hits and $0.47/M output. The
+  earlier $0.014/M cache estimate was the Global workspace rate.
 - The sibling ISAIC and companion checkouts receive the corresponding migration.
   The older `E:\Documents\Stuff\isaic-slack-bot` checkout was removed at the user's
   request after verifying it was clean and its HEAD was in the retained checkout.
@@ -383,7 +384,7 @@ fresh), the memory context (changes on every `[note:]`), and the sparse-memory n
 disappears at the `<3` boundary). Because the system message is the head of the prompt
 (`openai_messages.insert(0, ...)`), any tick invalidated the prefix cache for the *entire* prompt,
 conversation history included — re-billing it at full input price. DeepSeek is $0.003/M cached vs
-$0.15/M miss (50×), Kimi $0.30/M vs $3/M (10×), Qwen $0.014/M cached.
+$0.15/M miss (50×), Kimi $0.30/M vs $3/M (10×), Qwen $0.016/M cached (US-only).
 - **Fix: the prompt is split.** `stable_system` stays the cacheable prefix; `volatile_context` is
   appended to the newest user turn by the new `_append_volatile_context` helper, mirroring
   `_augment_with_url_extracts`. One change at the assembly site fixes all five chat dispatch paths at
