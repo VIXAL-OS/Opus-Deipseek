@@ -161,6 +161,8 @@ All three models can search the web:
 - **Gemini** — native `google_search` grounding via the native Gemini API; returns structured `groundingMetadata` with source citations
 - **DeepSeek** — Tavily function calling; requires `TAVILY_API_KEY`
 
+When a model requests several web searches in one turn through the OpenAI-compatible API, Hydra runs up to four at once. Each search returns a result or an error in the original request order before the next model turn.
+
 `!search` routes to whichever model is preferred for the channel (Claude first if available, then Gemini-native, then DeepSeek-via-Tavily). All paths render a "🔍 Sources" embed with cited URLs.
 
 ## Bookclub Mode
@@ -351,7 +353,9 @@ The bot gracefully degrades — runs with any subset of {Claude, DeepSeek, Gemin
 | GLM 5.3 (Fireworks) | $1.40/M | $0.26/M (~19%) | $4.40/M | ~$0.003-0.008 | ~$0.09/turn after cache |
 | Kimi K3 (Moonshot API) | $3.00/M | $0.30/M (auto, 90%) | $15.00/M | ~$0.02-0.06 | ~$0.11/turn after cache |
 
-These open-head rows are estimates — verify on the [Fireworks pricing page](https://fireworks.ai/pricing) (GLM), [Model Studio pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing) (Qwen), [console.mistral.ai](https://console.mistral.ai/) (Mistral), and [platform.kimi.ai](https://platform.kimi.ai/) (Kimi — 2026-07 launch pricing). Fireworks serverless can run ~2-4× a model-maker's own API (the US-residency + ZDR premium) and discounts cached input per model (~80-90% off for these heads). DeepSeek's own API bills 2× on every item during peak hours (01:00-04:00 + 06:00-10:00 UTC, Mon-Fri); `!cost` meters that as a separate surcharge. Note Kimi K3 is the *premium* open head — above Claude on input — which is why it's override-only.
+These open-head rows are estimates — verify on the [Fireworks pricing page](https://fireworks.ai/pricing) (GLM), [Model Studio pricing](https://www.alibabacloud.com/help/en/model-studio/model-pricing) (Qwen), [console.mistral.ai](https://console.mistral.ai/) (Mistral), and [platform.kimi.ai](https://platform.kimi.ai/) (Kimi — 2026-07 launch pricing). Fireworks serverless can run ~2-4× a model-maker's own API (the US-residency + ZDR premium) and discounts cached input per model (~80-90% off for these heads). Note Kimi K3 is the *premium* open head — above Claude on input — which is why it's override-only.
+
+DeepSeek's direct API doubles token rates on weekdays from 01:00–04:00 and 06:00–10:00 UTC. Weekends and Chinese public holidays are off-peak. `!cost` tracks the surcharge separately for each new call. The bundled holiday calendar covers 2026 and 2027. Add each new State Council schedule to `_DEEPSEEK_HOLIDAYS` when published. [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing/)
 
 DeepSeek handles routine chat at ~10-30× less cost. Gemini specializes in long-context synthesis and novel reasoning. Claude handles complex tasks that justify the premium. Qwen catches routine code/math cheaply; Mistral is the French/EU specialist. Use `!cost` to see a real-time breakdown including cache hit rates and a rough per-provider energy/CO₂ estimate (grid carbon intensity follows the *endpoint*, not the brand — Mistral on its own EU API runs on France's ~nuclear grid (~20 g/kWh), while the Fireworks heads are US (~400)).
 

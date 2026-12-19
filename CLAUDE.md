@@ -779,9 +779,9 @@ was verified with live calls (plain turn + web_search tool round-trip).
 - **Peak-hour pricing implemented.** `ModelProvider.peak_windows_utc` + `peak_multiplier`;
   `record_usage` meters a peak request's extra cost into `total_peak_surcharge` (persisted as
   `peak_surcharge`; token buckets + energy untouched); `get_cost` = `_token_cost()` + surcharge; `!cost`
-  shows "(incl. $X peak-hour surcharge)". DeepSeek: 2× during 01–04 + 06–10 UTC Mon–Fri (US Eastern:
-  Sun–Thu 9pm–midnight + weekday 2–6am); Chinese public holidays are ignored (over-reports — safe
-  side). Backends opt out with `peak_windows_utc: ()` (Fireworks is flat; self_hosted is local).
+  shows "(incl. $X peak-hour surcharge)". DeepSeek charges 2× during 01–04 and 06–10 UTC Mon–Fri,
+  excluding Chinese public holidays. The 2026–27 State Council schedules are in `_DEEPSEEK_HOLIDAYS`.
+  Backends opt out with `peak_windows_utc: ()` (Fireworks is flat, self_hosted is local).
 - **DeepSeek `fireworks` backend** slug was dead since 08-27 → `deepseek-v4p1-flash` ($0.30/$1.20/$0.006
   per Fireworks docs; its /models listing shows $0.22/$0.66 — VERIFY). Thinking-disable verified live.
 - **Azure TTS is PARKED** (the free-credit subscription was deleted 2026-08-21, so `AZURE_TTS_KEY` is
