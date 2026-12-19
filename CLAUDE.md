@@ -781,6 +781,10 @@ was verified with live calls (plain turn + web_search tool round-trip).
   `peak_surcharge`; token buckets + energy untouched); `get_cost` = `_token_cost()` + surcharge; `!cost`
   shows "(incl. $X peak-hour surcharge)". DeepSeek charges 2× during 01–04 and 06–10 UTC Mon–Fri,
   excluding Chinese public holidays. The 2026–27 State Council schedules are in `_DEEPSEEK_HOLIDAYS`.
+  `_DeepSeekHolidayCalendar` retrieves later schedules from holiday-cn in the background, checks
+  next year's notice starting in October, and caches validated dates for offline use. The
+  provider receives a new frozenset on refresh. Keep network and disk I/O out of `is_peak`.
+  Offline regressions live in `scratchpad/test_holiday_calendar.py`.
   Backends opt out with `peak_windows_utc: ()` (Fireworks is flat, self_hosted is local).
 - **DeepSeek `fireworks` backend** slug was dead since 08-27 → `deepseek-v4p1-flash` ($0.30/$1.20/$0.006
   per Fireworks docs; its /models listing shows $0.22/$0.66 — VERIFY). Thinking-disable verified live.
